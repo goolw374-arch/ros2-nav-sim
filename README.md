@@ -4,6 +4,14 @@
 
 ![Nav2 到点](docs/figures/nav-reached.png)
 
+## 用途声明
+
+这个仓库是我自己的**学习记录**——照着论文、官方代码和课程手册一行行读、一行行改出来的，用来证明"我确实亲手做过"，不是做产品。
+
+- **不要拿去赚钱**：不要用于付费代做、课程作业代写、打包售卖、收费培训或以任何形式收费转售（见 [LICENSE](LICENSE) 末尾的 Commons Clause 条款）。
+- **欢迎引用**：转载、教学、写文章、自己学着用都没问题，注明出处和本仓库链接即可。
+- **别人的东西不是我授权**：课程提供的仿真包（机器人 URDF、世界场景、RViz 配置）版权归课程方，本仓库不分发它们，只放我自己的地图、脚本和说明。
+
 ## 30 秒看懂
 
 **做了什么**：在 VMware 虚拟机的 Ubuntu 22.04 上从零搭 ROS 2 Humble + Gazebo Fortress，用 slam_toolbox 建图、Nav2 自主导航。
@@ -99,4 +107,5 @@ ros2 launch nav2_bringup bringup_launch.py map:=~/maps/vm_map_01.yaml
 
 ## 授权
 
-MIT
+见 [LICENSE](LICENSE)：MIT + Commons Clause（禁止售卖/商用收费）；课程仿真包版权归课程方。
+
