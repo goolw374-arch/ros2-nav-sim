@@ -16,13 +16,29 @@
 
 ![导航流程](docs/figures/导航流程.png)
 
+## 截图
+
+**① 建图过程（slam_toolbox + RViz）**：机器人边走边建图。Map 面板显示 `Status: Ok`、101 × 161 格、0.05 m/格；灰色是已探索区域，白点是实时激光点。
+
+![建图过程](docs/figures/ros2-slam-mapping.png)
+
+**② Nav2 导航面板**：`Navigation: active`、`Localization: active`；绿色是全局规划路径，紫色是局部代价地图的膨胀层，红点是激光。
+
+![Nav2 面板](docs/figures/ros2-nav2-panel.png)
+
+**③ 仿真实景（Gazebo Fortress）**：RoboCup Home 的墙体，顶视相机。
+
+![Gazebo 场景](docs/figures/ros2-gazebo-world.png)
+
+> 上面三张是 2026-12-07 在**没有桌面**的环境里用 Xvfb 复跑时抓的：这一轮终点剩 0.00 m，但末段行为树报了 `aborted`，不是每次都能干净收尾。开头那张 `Feedback: reached` 是更早在带桌面的虚拟机里跑通的记录。
+
 ## 当前状态
 
 | 环节 | 状态 | 证据 |
 |---|---|---|
 | 环境搭建 | ✅ | Ubuntu 22.04.5 + Humble + Ignition Fortress 6.18 |
 | 建图 | ✅ | 保存 `vm_map_01.pgm`，101 × 160 格，0.05 m/格（约 5 × 8 m） |
-| 导航 | ✅ | RViz 发 `2D Goal Pose`，Nav2 规划执行，`Feedback: reached`，剩余 0.00 m |
+| 导航 | ✅ | RViz 发 `2D Goal Pose`，Nav2 规划执行，`Feedback: reached`，剩余 0.00 m（**末段偶发 aborted**，见下方截图说明） |
 | 真车 | ❌ | 只在仿真里跑通 |
 | 动态障碍 | ❌ | 没做 |
 
@@ -41,7 +57,7 @@ ros2-nav-sim/
 └── docs/
     ├── 建图导航手册.md          # 863 行完整手册：装机、启动、踩坑
     ├── 资产说明.md              # 哪些是本仓库的、哪些是课程包里的（不随仓库分发）
-    └── figures/nav-reached.png
+    └── figures/            nav-reached / ros2-slam-mapping / ros2-nav2-panel / ros2-gazebo-world / 导航流程
 ```
 
 ⚠️ **clone 下来不能直接跑**：URDF、world、`navigation.launch.py`、RViz 配置来自课程提供的
