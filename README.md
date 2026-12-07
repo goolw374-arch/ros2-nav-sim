@@ -4,6 +4,18 @@
 
 ![Nav2 到点](docs/figures/nav-reached.png)
 
+## 30 秒看懂
+
+**做了什么**：在 VMware 虚拟机的 Ubuntu 22.04 上从零搭 ROS 2 Humble + Gazebo Fortress，用 slam_toolbox 建图、Nav2 自主导航。
+
+**能到什么程度**：建出 101×160 格（0.05 m/格，约 5×8 m）的地图；在 RViz 里点一个目标点，Nav2 自己规划并开过去，面板显示 `Feedback: reached`、剩余距离 0.00 m。
+
+**说明书**：[建图导航手册.md](docs/建图导航手册.md) 863 行，从装系统到到点验证，含六个踩过的坑。
+
+## 流程
+
+![导航流程](docs/figures/导航流程.png)
+
 ## 当前状态
 
 | 环节 | 状态 | 证据 |
