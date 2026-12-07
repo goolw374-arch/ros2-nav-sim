@@ -33,11 +33,20 @@ ros2-nav-sim/
 ├── README.md
 ├── ROADMAP.md
 ├── AI_USAGE.md
-├── docs/
-│   ├── 建图导航手册.md      # 863 行完整手册：装机、启动、踩坑
-│   └── figures/nav-reached.png
-└── assets/                 # 预留：地图、launch、rviz 配置
+├── scripts/
+│   └── cmd_vel_relay.py        # Nav2 /cmd_vel → 桥接 /controller/cmd_vel
+├── assets/
+│   ├── vm_map_01.pgm           # 自己建的地图：101×160，0.05 m/格（5.05×8.0 m）
+│   └── vm_map_01.yaml          # resolution 0.05，origin [0.0115, -4.01, 0]
+└── docs/
+    ├── 建图导航手册.md          # 863 行完整手册：装机、启动、踩坑
+    ├── 资产说明.md              # 哪些是本仓库的、哪些是课程包里的（不随仓库分发）
+    └── figures/nav-reached.png
 ```
+
+⚠️ **clone 下来不能直接跑**：URDF、world、`navigation.launch.py`、RViz 配置来自课程提供的
+`robot_gazebo` / `rosorin_description` 两个包，我没有再分发授权，只在
+[资产说明.md](docs/资产说明.md) 里记了路径和用途。
 
 ## 手册内容
 
